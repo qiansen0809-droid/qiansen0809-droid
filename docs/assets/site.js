@@ -1,52 +1,95 @@
 'use strict';
 (() => {
-  const root = document.documentElement;
-  const toggle = document.getElementById('language-toggle');
-  const description = document.querySelector('meta[name="description"]');
-  const descriptions = {
-    en: 'Qian Sen, a Computer Science undergraduate at Hohai University. Current research: KV cache optimization for efficient LLM inference. Interests: world models, video generation, and inference optimization.',
-    zh: '钱森，河海大学计算机科学与技术专业本科生，目前研究大语言模型中的 KV Cache 推理优化，研究兴趣包括世界模型、视频生成与推理优化。'
-  };
-  function applyLanguage(language, updateUrl = false) {
-    const isChinese = language === 'zh';
-    root.lang = isChinese ? 'zh-CN' : 'en';
-    toggle.innerHTML = isChinese ? 'English <span aria-hidden="true">↔</span>' : '中文 <span aria-hidden="true">↔</span>';
-    toggle.setAttribute('aria-label', isChinese ? 'Switch to English' : 'Switch to Chinese');
-    toggle.title = isChinese ? 'Switch to English' : 'Switch to Chinese';
-    document.title = isChinese ? '钱森 Qian Sen | 个人学术主页' : 'Qian Sen | Academic Homepage';
-    if (description) description.content = descriptions[isChinese ? 'zh' : 'en'];
-    if (updateUrl) {
-      try {
-        const url = new URL(window.location.href);
-        if (isChinese) url.searchParams.set('lang', 'zh');
-        else url.searchParams.delete('lang');
-        window.history.replaceState(null, '', url);
-      } catch (_) { /* The page also works when opened as a local file. */ }
-    }
-  }
-  applyLanguage(new URLSearchParams(window.location.search).get('lang') === 'zh' ? 'zh' : 'en');
-  toggle.addEventListener('click', () => applyLanguage(root.lang === 'en' ? 'zh' : 'en', true));
-  const year = document.getElementById('year');
-  if (year) year.textContent = String(new Date().getFullYear());
-  const links = [...document.querySelectorAll('.header-inner nav a')];
-  const targets = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
-  let scheduled = false;
-  function updateNavigation() {
-    let current = targets[0];
-    for (const section of targets) {
-      if (section.getBoundingClientRect().top <= 160) current = section;
-    }
-    for (const link of links) {
-      const active = current && link.getAttribute('href') === '#' + current.id;
-      link.classList.toggle('active', Boolean(active));
-      if (active) link.setAttribute('aria-current', 'location');
+  const $ = selector => document.querySelector(selector);
+  const html = document.documentElement;
+  const language = $('#language-toggle');
+  const theme = $('#theme');
+  const menu = $('#menu');
+  const nav = $('#navigation');
+  const meta = $('meta[name="description"]');
+  const original = {title: document.title, description: meta.content};
+  const links = [...nav.querySelectorAll('a')];
+  const sections = links.map(a => $(a.hash));
+  const small = matchMedia('(max-width: 780px)');
+
+  function markSection() {
+    const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
+    let current = 0;
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= $('header').offsetHeight + 60) current = i;
+    });
+    if (end) current = sections.length - 1;
+    links.forEach((link, index) => {
+      if (current === index) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
-    }
-    scheduled = false;
+    });
   }
-  window.addEventListener('scroll', () => {
-    if (!scheduled) { scheduled = true; window.requestAnimationFrame(updateNavigation); }
-  }, { passive: true });
-  window.addEventListener('resize', updateNavigation);
-  updateNavigation();
+
+  function updateLabels() {
+    const zh = html.lang === 'zh-CN';
+    document.title = zh ? '钱森 Qian Sen · 河海大学' : original.title;
+    meta.content = zh ? '钱森，河海大学计算机科学与技术专业本科生。研究 KV Cache 预算分配、AI4AI 推理部署评测和开源软件发布。' : original.description;
+    language.setAttribute('aria-label', zh ? 'Switch to English' : '切换到中文');
+    nav.setAttribute('aria-label', zh ? '主导航' : 'Main navigation');
+    menu.setAttribute('aria-label', zh ? '导航菜单' : 'Navigation menu');
+    theme.setAttribute('aria-label', zh ? '深色模式' : 'Dark mode');
+    theme.setAttribute('aria-pressed', String(html.dataset.theme === 'dark'));
+    $('meta[name="theme-color"]').content = html.dataset.theme === 'dark' ? '#0d1928' : '#fafbfd';
+  }
+  language.addEventListener('click', () => {
+    const url = new URL(location.href);
+    const active = sections[links.findIndex(link => link.hasAttribute('aria-current'))];
+    const before = active?.getBoundingClientRect().top;
+    if (html.lang === 'en') {
+      html.lang = 'zh-CN';
+      url.searchParams.set('lang', 'zh');
+    } else {
+      html.lang = 'en';
+      url.searchParams.delete('lang');
+    }
+    try { history.replaceState(history.state, '', url); } catch { /* Local preview. */ }
+    updateLabels();
+    if (active) scrollBy({top:active.getBoundingClientRect().top - before, behavior:'instant'});
+    markSection();
+  });
+  theme.addEventListener('click', () => {
+    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('qs-theme', html.dataset.theme); } catch { /* Private browsing. */ }
+    updateLabels();
+  });
+  function showMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+  }
+  menu.addEventListener('click', () => {
+    const open = !nav.classList.contains('open');
+    showMenu(open);
+    if (open) links[0].focus({preventScroll:true});
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      showMenu(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target)) showMenu(false);
+  });
+  document.addEventListener('focusin', e => {
+    if (!e.target.closest('header')) showMenu(false);
+  });
+  small.addEventListener('change', () => showMenu(false));
+  let pending = false;
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => { markSection(); pending = false; });
+  }
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule);
+  window.addEventListener('load', schedule);
+  $('#education').addEventListener('toggle', schedule);
+  $('#year').textContent = new Date().getFullYear();
+  updateLabels();
+  markSection();
 })();

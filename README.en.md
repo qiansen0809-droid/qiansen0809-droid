@@ -1,92 +1,84 @@
-<p align="center">
-  <img src="assets/header.svg" alt="Qian Sen 钱森 · Computer Science at Hohai University" width="100%" />
-</p>
+<a href="https://qiansen0809-droid.github.io/qiansen0809-droid/"><img src="assets/header.svg" alt="Qian Sen 钱森 · Hohai University · Computer Science" width="100%"></a>
 
 <p align="center">
   <a href="https://github.com/qiansen0809-droid"><b>English</b></a> · <a href="https://github.com/qiansen0809-droid/qiansen0809-droid/blob/main/README.zh-CN.md">中文</a>
-  &nbsp;&nbsp;/&nbsp;&nbsp;
-  <a href="#research-focus">Research</a> · <a href="#selected-projects">Projects</a> · <a href="#my-journey">My journey</a> · <a href="#contact">Contact</a>
+  &nbsp; / &nbsp;
+  <a href="https://qiansen0809-droid.github.io/qiansen0809-droid/"><b>Academic homepage ↗</b></a>
+  ·
+  <a href="mailto:seanchian@foxmail.com">Email</a>
 </p>
 
-## About me
+Hi, I’m **Qian Sen (钱森)**, a computer science undergraduate at **Hohai University** in the Edge Intelligence Research Group. I study how to allocate the **KV cache** in large language models and test whether **AI-generated code** can speed up inference.
 
-Hi, I'm **Qian Sen (钱森)**, an undergraduate studying Computer Science and Technology at **Hohai University**, and a member of the university's Edge Intelligence Research Group.
+<p align="center">
+  <b>National Scholarship</b> ·
+  GPA rank <b>3 / 210</b> ·
+  First-year IoT rank <b>1st</b>
+</p>
 
-My current research focuses on **KV cache optimization for efficient inference in large language models**. At the same time, I am building foundational knowledge in **world models, video generation, and embodied intelligence** to explore potential research directions for future master's or doctoral study.
+## Research
 
-I like turning concrete questions into code and experiments.
+<table>
+  <tr>
+    <td width="28%" align="center"><a href="https://github.com/qiansen0809-droid/SketchAlloc-KV"><img src="docs/assets/cache.svg" width="100%" alt="KV cache allocation"></a></td>
+    <td>
+      <b><a href="https://github.com/qiansen0809-droid/SketchAlloc-KV">KV cache allocation</a></b><br>
+      I designed importance and eviction loss metrics to guide a reinforcement learning policy. Should the way we divide the cache among attention heads change with each prompt?<br>
+      <a href="https://github.com/qiansen0809-droid/SketchAlloc-KV/blob/main/evaluation/sketchalloc/analyze_gate0a.py">Analysis code ↗</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="28%" align="center"><a href="https://github.com/qiansen0809-droid/ai4ai-deployment-bench"><img src="docs/assets/serving.svg" width="100%" alt="AI4AI for LLM serving"></a></td>
+    <td>
+      <b><a href="https://github.com/qiansen0809-droid/ai4ai-deployment-bench">AI4AI for LLM serving</a></b><br>
+      I’m building a test bench for AI-proposed changes to LLM serving. It includes 11 baseline configurations for caching, scheduling and data transfer.<br>
+      <a href="https://github.com/qiansen0809-droid/ai4ai-deployment-bench/blob/main/baselines/README.md">Baseline configurations ↗</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="28%" align="center"><a href="https://github.com/qiansen0809-droid/release-vote-handoffs"><img src="docs/assets/votes.svg" width="100%" alt="Apache release votes"></a></td>
+    <td>
+      <b><a href="https://github.com/qiansen0809-droid/release-vote-handoffs">Apache release votes</a></b><br>
+      Which commit did maintainers vote on? Yun Xing and I traced 15 release votes across 10 Apache projects using mailing lists and Git tags.<br>
+      <a href="https://github.com/qiansen0809-droid/release-vote-handoffs/blob/main/APPENDIX.md#worked-example-hudi-0150-rc3">Hudi case study ↗</a>
+    </td>
+  </tr>
+</table>
 
-**Research interests:** World models · Video generation · Inference optimization
-
-| **3 / 210** | **1st** |
-| :---: | :---: |
-| Cumulative GPA rank | first year GPA rank in IoT major |
-
-## Research focus
-
-> **What information should we keep when the cache budget is limited?**
-
-`KV cache compression` &nbsp; `Head-wise allocation` &nbsp; `Efficient inference`
-
-I am developing original importance and eviction-loss metrics to guide reinforcement learning for head-wise KV cache budget allocation. Experiments are ongoing.
-
+I’m also learning about world models, video generation and embodied intelligence.
 
 ## Selected projects
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<h3>01 / KV Cache Research</h3>
-<p><b>Long-context inference · Cache allocation</b></p>
-<p>Designing original importance and eviction-loss metrics from future attention patterns, and training a REINFORCE policy for head-wise KV cache budget allocation after prefill.</p>
-<p><code>KV Cache</code> <code>PyTorch</code> <code>Long-context inference</code></p>
-<p><a href="https://github.com/qiansen0809-droid/SketchAlloc-KV">Explore the project ↗</a> &nbsp; <sub>Research fork · Ongoing</sub></p>
-</td>
-<td width="50%" valign="top">
-<h3>02 / BEV Drone Project</h3>
-<p><b>Drone simulation · Bird’s-eye-view maps</b></p>
-<p>RGB and depth capture in AirSim, geometric projection into bird's-eye-view maps, and exploratory CLIP image/text encoding and semantic matching.</p>
-<p><code>AirSim</code> <code>OpenCV</code> <code>CLIP</code></p>
-<p><a href="https://github.com/qiansen0809-droid/BEV_Drone_Project">Explore the project ↗</a> &nbsp; <sub>Research prototype</sub></p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<h3>03 / StudentBehavior</h3>
-<p><b>Campus data · Employment-risk prediction</b></p>
-<p>A multi-source campus-data pipeline for feature engineering, employment-risk prediction, model comparison, and ensemble learning, with K-Means clustering for student behavior profiles.</p>
-<p><code>scikit-learn</code> <code>Ensemble learning</code> <code>K-Means</code></p>
-<p><a href="https://github.com/qiansen0809-droid/StudentBehavior">Explore the project ↗</a> &nbsp; <sub>Applied machine learning</sub></p>
-</td>
-<td width="50%" valign="top">
-<h3>04 / EAR Recognition</h3>
-<p><b>Acoustic representations · Identity recognition</b></p>
-<p>Adapting an existing x-vector pipeline to EAR audio, using MFCCs, a TDNN, statistical pooling, and a PLDA backend for identity matching and scoring.</p>
-<p><code>PyTorch</code> <code>x-vector</code> <code>PLDA</code></p>
-<p><a href="https://github.com/qiansen0809-droid/EAR-Recognition-x-vectors">Explore the project ↗</a> &nbsp; <sub>Adaptation of existing work</sub></p>
-</td>
-</tr>
-</table>
-
-<sub>These are research activities and projects I participate in. Reproduction, adaptation, and original contributions are distinguished in the respective repositories.</sub>
+| Project | What’s inside |
+| :--- | :--- |
+| [**Qinghe flood forecasting**](https://github.com/qiansen0809-droid/qinghe-flood) | I built a web workbench for the Xin’anjiang model, with four teaching events, 15 rainfall scenarios and forecast replay. [Workbench ↗](https://github.com/qiansen0809-droid/qinghe-flood/blob/main/docs/figures/workbench.png) |
+| [**Equipment repair assistant**](https://github.com/qiansen0809-droid/RepairSystem) | Searches manuals and repair cases with BGE embeddings, then sends the relevant passages to a local or cloud language model. |
+| [**Mapping from a drone**](https://github.com/qiansen0809-droid/BEV_Drone_Project) | Our team projected RGB and depth images from AirSim into bird’s-eye maps. A sample runs offline. [Offline demo ↗](https://github.com/qiansen0809-droid/BEV_Drone_Project#快速体验) |
+| [**Wind & solar power**](https://github.com/qiansen0809-droid/FarmProject) | Experiments with regression models and weather forecasts to estimate power output at 15-minute intervals. |
+| [**EAR recognition**](https://github.com/qiansen0809-droid/EAR-Recognition-x-vectors) | I adapted an existing x-vector pipeline to EAR audio and used PLDA to score identity matches. [Architecture ↗](https://github.com/qiansen0809-droid/EAR-Recognition-x-vectors/blob/main/ARCHITECTURE.md) |
+| [**Student behavior**](https://github.com/qiansen0809-droid/StudentBehavior) | Five-fold cross-validation compares employment risk classifiers. K-means groups students by patterns in campus activity. |
 
 ## My journey
 
-My defining qualities are a refusal to give up, resilience, and perseverance.
+After a disappointing Gaokao, I started at Hohai in Internet of Things Engineering. I finished my first year at the top of my program and transferred to computer science, the subject I’d wanted to study all along.
 
-A major setback in the Gaokao kept me from attending the university I had dreamed of. But I did not give up on myself, and I did not want a single exam to define me. I chose to keep learning and to build myself up, one step at a time.
+What would make this a fair comparison? For a cache policy, I want to see how it fares against a fixed allocation on new prompts. For a change to a serving system, I want to run both versions under the same workload.
 
-In my first year at Hohai University, I **ranked 1st** in the Internet of Things Engineering (IoT) program. Drawn by a genuine love of computer science, I transferred to Computer Science and Technology to study what I truly wanted to learn.
+[Read my story ↗](https://qiansen0809-droid.github.io/qiansen0809-droid/#journey)
 
-During my second year, I took courses normally spread across the first two years, earning a **cumulative GPA rank of 3/210**, with the highest academic standing among students who had transferred into the program. It was not until my third year that I finally finished all the additional courses required by the transfer and had a little room to breathe.
+<details>
+<summary><b>From changing majors to my first research summer</b></summary>
 
-In the summer between my second and third years, my interest in research led me to join the university's Edge Intelligence Research Group. I spent the first week reading surveys and foundational papers, gradually building a basic understanding of large language models. Following my curiosity, I chose **KV cache optimization** as the direction I wanted to explore further.
+In my second year, I took courses normally spread across two years. I ranked third out of 210 by cumulative GPA, first among the transfer students. I finished the last of the extra courses in my third year.
 
-Over the following month, I read more than sixty papers spanning eviction, merging, quantization, and budget allocation, covering key work in the field since 2024. I studied about ten of these in greater depth. During that month of building foundations, I read from six in the morning until ten at night, devoting almost all my time to learning.
+The summer before my third year, I joined the Edge Intelligence Research Group. After a week of surveys, I spent a month reading over 60 papers on KV cache eviction, merging, quantization and allocation. I returned to about ten of them for a closer look.
 
 > I may not be a student with an exceptional starting point, but I believe hard work can make up for what I lack, and that steady, honest effort will bear fruit. I hope that, one day, my persistence will help me find my own place in computer science.
 
-## Education & skills
+</details>
+
+<details>
+<summary><b>Education & skills</b></summary>
 
 **Hohai University** · Undergraduate in Computer Science and Technology
 
@@ -98,13 +90,12 @@ Over the following month, I read more than sixty papers spanning eviction, mergi
 | Machine learning | Random forest · LightGBM · XGBoost · K-Means |
 | Development | AirSim · OpenCV · FastAPI · Git |
 
-## Contact
-
-I'm exploring my own path in research. Feel free to get in touch!
-
-**GitHub** · [@qiansen0809-droid](https://github.com/qiansen0809-droid)  
-**Email** · [seanchian@foxmail.com](mailto:seanchian@foxmail.com)
+</details>
 
 ---
 
-<p align="center"><sub>Stay hungry, stay foolish.</sub></p>
+<p align="center">
+  <a href="https://qiansen0809-droid.github.io/qiansen0809-droid/">Academic homepage ↗</a>
+  &nbsp; · &nbsp;
+  <a href="mailto:seanchian@foxmail.com">seanchian@foxmail.com</a>
+</p>

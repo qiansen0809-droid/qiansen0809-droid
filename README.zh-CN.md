@@ -1,92 +1,84 @@
-<p align="center">
-  <img src="assets/header.svg" alt="Qian Sen 钱森 · Computer Science at Hohai University" width="100%" />
-</p>
+<a href="https://qiansen0809-droid.github.io/qiansen0809-droid/?lang=zh"><img src="assets/header.svg" alt="Qian Sen 钱森 · Hohai University · Computer Science" width="100%"></a>
 
 <p align="center">
   <a href="https://github.com/qiansen0809-droid">English</a> · <a href="https://github.com/qiansen0809-droid/qiansen0809-droid/blob/main/README.zh-CN.md"><b>中文</b></a>
-  &nbsp;&nbsp;/&nbsp;&nbsp;
-  <a href="#research-focus">Research</a> · <a href="#selected-projects">Projects</a> · <a href="#my-journey">My journey</a> · <a href="#contact">Contact</a>
+  &nbsp; / &nbsp;
+  <a href="https://qiansen0809-droid.github.io/qiansen0809-droid/?lang=zh"><b>个人主页 ↗</b></a>
+  ·
+  <a href="mailto:seanchian@foxmail.com">邮箱</a>
 </p>
 
-## About me
+你好，我是**钱森**，**河海大学**计算机科学与技术专业本科生，也是边缘智能课题组的一员。我研究大语言模型的 **KV Cache** 该怎样分配，最近也在测试 **AI 生成的代码** 能否让模型推理更快。
 
-你好，我是**钱森（Qian Sen）**，**河海大学**计算机科学与技术专业本科生，也是本校边缘智能课题组的一员。
+<p align="center">
+  <b>国家奖学金</b> ·
+  绩点排名 <b>3 / 210</b> ·
+  大一物联网排名 <b>第 1 名</b>
+</p>
 
-目前，我的研究主要围绕**大语言模型中的 KV Cache 推理优化**展开。同时，我也在积极学习**世界模型、视频生成与具身智能**等方向的基础知识，希望通过持续探索，为未来硕士或博士阶段的研究方向选择做好准备。
-
-我喜欢从具体问题出发，把想法落实到代码与实验中。
-
-**研究兴趣：** 世界模型 · 视频生成 · 推理优化
-
-| **3 / 210** | **1st** |
-| :---: | :---: |
-| 累计绩点排名 | 大一物联网工程专业绩点排名 |
-
-## Research focus
-
-> **如何在有限的缓存预算下，保留真正重要的信息？**
-
-`KV cache compression` &nbsp; `Head-wise allocation` &nbsp; `Efficient inference`
-
-目前，我正设计 Importance 与 Eviction Loss 指标，并利用强化学习优化注意力头间的 KV Cache 预算分配，相关实验仍在进行中。
-
-
-## Selected projects
+## 研究方向
 
 <table>
-<tr>
-<td width="50%" valign="top">
-<h3>01 / KV Cache Research</h3>
-<p><b>长上下文推理 · 缓存预算分配</b></p>
-<p>设计基于未来注意力读取模式的 Importance 与 Eviction Loss 指标，并使用 REINFORCE 在 Prefill 后分配各注意力头的 KV Cache 预算。</p>
-<p><code>KV Cache</code> <code>PyTorch</code> <code>Long-context inference</code></p>
-<p><a href="https://github.com/qiansen0809-droid/SketchAlloc-KV">查看项目 ↗</a> &nbsp; <sub>Research fork · 研究中</sub></p>
-</td>
-<td width="50%" valign="top">
-<h3>02 / BEV Drone Project</h3>
-<p><b>无人机仿真 · 鸟瞰环境表示</b></p>
-<p>基于 AirSim 采集 RGB 与深度信息，通过几何投影生成鸟瞰视角（BEV）地图，并探索 CLIP 图文编码与语义匹配。</p>
-<p><code>AirSim</code> <code>OpenCV</code> <code>CLIP</code></p>
-<p><a href="https://github.com/qiansen0809-droid/BEV_Drone_Project">查看项目 ↗</a> &nbsp; <sub>Prototype · 原型探索</sub></p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<h3>03 / StudentBehavior</h3>
-<p><b>多源校园数据 · 就业风险预测</b></p>
-<p>整合多源校园行为数据，构建特征工程、就业风险预测、模型比较与集成学习流程，结合 K-Means 聚类分析学生行为画像。</p>
-<p><code>scikit-learn</code> <code>Ensemble learning</code> <code>K-Means</code></p>
-<p><a href="https://github.com/qiansen0809-droid/StudentBehavior">查看项目 ↗</a> &nbsp; <sub>Applied machine learning</sub></p>
-</td>
-<td width="50%" valign="top">
-<h3>04 / EAR Recognition</h3>
-<p><b>深度声学表征 · 音频身份识别</b></p>
-<p>适配 EAR 音频数据，沿用 MFCC、TDNN 与统计池化提取 x-vector，结合 PLDA 探索身份匹配与评分。</p>
-<p><code>PyTorch</code> <code>x-vector</code> <code>PLDA</code></p>
-<p><a href="https://github.com/qiansen0809-droid/EAR-Recognition-x-vectors">查看项目 ↗</a> &nbsp; <sub>Adaptation of existing work</sub></p>
-</td>
-</tr>
+  <tr>
+    <td width="28%" align="center"><a href="https://github.com/qiansen0809-droid/SketchAlloc-KV"><img src="docs/assets/cache.svg" width="100%" alt="KV Cache 预算分配"></a></td>
+    <td>
+      <b><a href="https://github.com/qiansen0809-droid/SketchAlloc-KV">KV Cache 预算分配</a></b><br>
+      我设计了缓存重要性和驱逐损失指标，用强化学习在注意力头之间分配预算。现在我想知道，针对每条输入调整分配比例，效果会比固定比例好吗？<br>
+      <a href="https://github.com/qiansen0809-droid/SketchAlloc-KV/blob/main/evaluation/sketchalloc/analyze_gate0a.py">查看分析代码 ↗</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="28%" align="center"><a href="https://github.com/qiansen0809-droid/ai4ai-deployment-bench"><img src="docs/assets/serving.svg" width="100%" alt="AI4AI 推理部署评测"></a></td>
+    <td>
+      <b><a href="https://github.com/qiansen0809-droid/ai4ai-deployment-bench">AI4AI 推理部署评测</a></b><br>
+      我在搭建一套评测环境，检验 AI 提出的部署优化方案。仓库提供了 11 套基线配置，涵盖缓存管理、请求调度和数据搬运等环节。<br>
+      <a href="https://github.com/qiansen0809-droid/ai4ai-deployment-bench/blob/main/baselines/README.md">查看基线配置 ↗</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="28%" align="center"><a href="https://github.com/qiansen0809-droid/release-vote-handoffs"><img src="docs/assets/votes.svg" width="100%" alt="Apache 发布投票追溯"></a></td>
+    <td>
+      <b><a href="https://github.com/qiansen0809-droid/release-vote-handoffs">Apache 发布投票追溯</a></b><br>
+      发布投票通过的究竟是哪一次代码提交？我和合作者对照邮件列表与 Git 标签，追溯了 10 个 Apache 项目的 15 次发布投票。<br>
+      <a href="https://github.com/qiansen0809-droid/release-vote-handoffs/blob/main/APPENDIX.md#worked-example-hudi-0150-rc3">查看 Hudi 案例 ↗</a>
+    </td>
+  </tr>
 </table>
 
-<sub>这里展示的是我的研究实践与参与项目；复现、适配和原创贡献分别说明，具体实现范围以各仓库文档为准。</sub>
+我也在学习世界模型、视频生成和具身智能，希望从中找到下一步想研究的问题。
 
-## My journey
+## 精选项目
 
-我身上最大的特点是永不言败、坚强、有毅力。
+| 项目 | 主要内容 |
+| :--- | :--- |
+| [**青河流域洪水预报**](https://github.com/qiansen0809-droid/qinghe-flood) | 我把新安江模型接入网页工作台，用四场教学洪水和 15 种降雨情景对比预报结果，并支持历史回放。 [工作台截图 ↗](https://github.com/qiansen0809-droid/qinghe-flood/blob/main/docs/figures/workbench.png) |
+| [**设备检修知识问答**](https://github.com/qiansen0809-droid/RepairSystem) | 用 BGE 向量检索维修手册和历史案例，把相关段落交给本地或云端大模型回答检修问题。 |
+| [**无人机鸟瞰地图**](https://github.com/qiansen0809-droid/BEV_Drone_Project) | 我们用 AirSim 采集彩色图和深度图，通过几何投影生成鸟瞰地图。仓库附有可离线运行的样例。 [离线样例 ↗](https://github.com/qiansen0809-droid/BEV_Drone_Project#快速体验) |
+| [**风电与光伏功率预测**](https://github.com/qiansen0809-droid/FarmProject) | 基于多源气象预报，用线性回归、随机森林和 LightGBM 估算场站发电功率，插值到 15 分钟间隔。 |
+| [**EAR 音频身份识别**](https://github.com/qiansen0809-droid/EAR-Recognition-x-vectors) | 我把已有的 x-vector 声纹识别流程适配到 EAR 音频，用 PLDA 给身份匹配结果打分。 [项目架构 ↗](https://github.com/qiansen0809-droid/EAR-Recognition-x-vectors/blob/main/ARCHITECTURE.md) |
+| [**学生行为分析**](https://github.com/qiansen0809-droid/StudentBehavior) | 通过五折交叉验证比较就业风险分类器，再用 K-Means 分析校园行为数据中的不同群体。 |
 
-高考的严重失利，曾让我与理想中的高校失之交臂。但我没有因此自暴自弃，也不愿用一次考试的结果定义自己。我选择继续努力学习，一点点充实自己。
+## 我的经历
 
-大一时，我在河海大学物联网工程（IoT）专业**排名第一**。出于对计算机科学与技术的热爱，我选择转入计算机专业，去学习自己真正喜欢的东西。
+高考失利后，我在河海大学读了物联网工程。大一结束，我的绩点排在专业第一。那时我还是最想学计算机，于是申请转了专业。
 
-大二这一年，我用一年时间修读了原本分布在大一、大二两年的课程，取得了**累计绩点排名 3/210** 的成绩，在所有转入计算机专业的同学中，学业成绩位列第一。直到大三，我才终于补完转专业需要补修的所有课程，有了些许喘息的机会。
+现在做实验，我常问自己，怎样比才公平？做缓存分配时，我想知道换一批输入后，新策略还能不能赢过固定分配。做部署优化时，我想让改动前后的代码跑同一批请求，看看差别究竟在哪儿。
 
-大二升大三的暑假，出于对科研的热爱，我加入了本校的边缘智能课题组。我先花了一个星期，通过阅读综述和经典论文，逐步建立起对大语言模型的基础认识，再循着自己的兴趣，选择 **KV Cache 缓存优化**作为进一步钻研的方向。
+[在个人主页阅读完整经历 ↗](https://qiansen0809-droid.github.io/qiansen0809-droid/?lang=zh#journey)
 
-接下来的一个月，我围绕驱逐、合并、量化和预算分配等方法，阅读了六十余篇论文，覆盖 2024 年以来这一领域的核心工作，其中约十篇进行了更深入的精读。那段打基础的日子，我每天从早上六点读到晚上十点，几乎把所有的时间都投入到学习里。
+<details>
+<summary><b>从转专业到第一次做科研</b></summary>
+
+大二那年，我用一年时间修读了原本分布在大一、大二的课程，累计绩点排到专业第 3 名，在转入计算机专业的同学中排第 1 名。直到大三，我才补完转专业的所有课程，有了些许喘息的机会。
+
+大二升大三的暑假，我加入了边缘智能课题组。我先读了一周综述和经典论文，随后一个月，每天从早上六点读到晚上十点，围绕 KV Cache 的驱逐、合并、量化和预算分配读了六十余篇论文，挑了约十篇反复精读。
 
 > 我可能并不是一个有着出色起点的学生，但我相信勤能补拙，相信踏踏实实做事一定会有所回报。我也希望，有一天能靠自己的不懈努力，在计算机领域闯出属于自己的一片天地。
 
-## 本科学校与个人技能
+</details>
+
+<details>
+<summary><b>教育背景与个人技能</b></summary>
 
 **河海大学** · 计算机科学与技术本科在读
 
@@ -98,13 +90,12 @@
 | 机器学习方法 | 随机森林 · LightGBM · XGBoost · K-Means |
 | 仿真与开发 | AirSim · OpenCV · FastAPI · Git |
 
-## Contact
-
-目前正在探索着属于自己的科研道路，欢迎联系我！
-
-**GitHub** · [@qiansen0809-droid](https://github.com/qiansen0809-droid)  
-**Email** · [seanchian@foxmail.com](mailto:seanchian@foxmail.com)
+</details>
 
 ---
 
-<p align="center"><sub>Stay hungry, stay foolish.</sub></p>
+<p align="center">
+  <a href="https://qiansen0809-droid.github.io/qiansen0809-droid/?lang=zh">个人主页 ↗</a>
+  &nbsp; · &nbsp;
+  <a href="mailto:seanchian@foxmail.com">seanchian@foxmail.com</a>
+</p>
